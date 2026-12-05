@@ -53,6 +53,11 @@ QtObject {
 
     property bool blinkingCursor: false
 
+    property bool smoothScroll: true
+    property int smoothScrollDuration: 150
+    readonly property int minSmoothScrollDuration: 50
+    readonly property int maxSmoothScrollDuration: 300
+
 
     // PROFILE SETTINGS ///////////////////////////////////////////////////////
     property real windowOpacity: 1.0
@@ -167,7 +172,9 @@ QtObject {
             "bloomQuality": bloomQuality,
             "burnInQuality": burnInQuality,
             "useCustomCommand": useCustomCommand,
-            "customCommand": customCommand
+            "customCommand": customCommand,
+            "smoothScroll": smoothScroll,
+            "smoothScrollDuration": smoothScrollDuration
         }
         return stringify(settings)
     }
@@ -261,6 +268,10 @@ QtObject {
                 !== undefined ? settings.useCustomCommand : useCustomCommand
         customCommand = settings.customCommand
                 !== undefined ? settings.customCommand : customCommand
+
+        smoothScroll = settings.smoothScroll !== undefined ? settings.smoothScroll : smoothScroll
+        smoothScrollDuration = settings.smoothScrollDuration
+                !== undefined ? settings.smoothScrollDuration : smoothScrollDuration
     }
 
     function loadProfileString(profileString) {
